@@ -11,6 +11,8 @@ const rootDir = path.resolve(__dirname, "..");
 const themeCssPath = path.join(rootDir, "theme.css");
 const manifestPath = path.join(rootDir, "manifest.json");
 const oflPath = path.join(rootDir, "OFL.txt");
+const licensePath = path.join(rootDir, "LICENSE");
+const screenshotPath = path.join(rootDir, "screenshot.png");
 
 function verifyTheme() {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
@@ -22,6 +24,11 @@ function verifyTheme() {
   const ofl = fs.readFileSync(oflPath, "utf8");
   assert.match(ofl, /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.match(ofl, /Space Grotesk Project Authors/);
+
+  const license = fs.readFileSync(licensePath, "utf8");
+  assert.match(license, /MIT License/);
+
+  assert.ok(fs.existsSync(screenshotPath) && fs.statSync(screenshotPath).size > 1000, "screenshot.png must exist");
 
   const css = fs.readFileSync(themeCssPath, "utf8");
   assert.ok(css.length > 5000, "theme.css should not be empty");
