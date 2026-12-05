@@ -259,8 +259,11 @@ body {
 }
 
 /* Light Palette */
-.theme-light {
+body.theme-light {
   color-scheme: light;
+  --accent-h: 120;
+  --accent-s: 100%;
+  --accent-l: 23%;
   --klob-surface: #fafaf8;
   --klob-surface-secondary: #f4f4ef;
   --klob-hover: #f0f0eb;
@@ -271,11 +274,48 @@ body {
   --klob-line-strong: #c2c2b9;
   --klob-accent: #007500;
   --klob-accent-hover: #005800;
-  --klob-accent-soft: #ecf8e8;
-  --klob-accent-border: #8bbf82;
+  --klob-accent-soft: #e6f7e3;
+  --klob-accent-border: #009900;
   --klob-interactive-accent: #007500;
   --klob-interactive-accent-hover: #005800;
   --klob-text-on-accent: #fafaf8;
+
+  --color-accent: #007500;
+  --color-accent-1: #007500;
+  --color-accent-2: #005800;
+  --interactive-accent: #007500;
+  --interactive-accent-hover: #005800;
+  --text-on-accent: #fafaf8;
+  --text-accent: #007500;
+  --text-accent-hover: #005800;
+  --link-color: #007500;
+  --link-color-hover: #005800;
+  --link-external-color: #007500;
+  --link-external-color-hover: #005800;
+  --nav-item-color-active: #007500;
+  --nav-item-color-selected: #007500;
+  --nav-indentation-guide-color: #b7d9b4;
+  --collapse-icon-color: #007500;
+  --collapse-icon-color-collapsed: #007500;
+  --icon-color-hover: #007500;
+  --icon-color-active: #007500;
+  --icon-color-focused: #007500;
+  --tab-text-color-active: #007500;
+  --tab-text-color-focused-active: #007500;
+  --tab-text-color-focused-active-current: #007500;
+  --list-marker-color: #007500;
+  --list-marker-color-hover: #005800;
+  --list-marker-color-collapsed: #009900;
+  --hr-color: #009900;
+  --scrollbar-active-thumb-bg: #007500;
+  --caret-color: #007500;
+  --inline-title-color: #006600;
+  --h1-color: #007500;
+  --h2-color: #005e00;
+  --h3-color: #0a5216;
+  --h4-color: #16471e;
+  --h5-color: #243d28;
+  --h6-color: #007500;
 
   --mono-rgb-0: 250, 250, 248;
   --mono-rgb-100: 32, 32, 32;
@@ -303,7 +343,7 @@ body {
   --text-warning: #9a5b00;
   --background-modifier-error: #fdeceb;
   --background-modifier-error-hover: #fbd5d2;
-  --background-modifier-success: #ecf8e8;
+  --background-modifier-success: #e6f7e3;
 
   --callout-default: 104, 104, 98;
   --callout-info: 23, 92, 211;
@@ -322,8 +362,11 @@ body {
 }
 
 /* Dark Palette */
-.theme-dark {
+body.theme-dark {
   color-scheme: dark;
+  --accent-h: 120;
+  --accent-s: 100%;
+  --accent-l: 50%;
   --klob-surface: #171717;
   --klob-surface-secondary: #121212;
   --klob-hover: #222220;
@@ -334,11 +377,49 @@ body {
   --klob-line-strong: #52524f;
   --klob-accent: #00ff00;
   --klob-accent-hover: #70ff70;
-  --klob-accent-soft: #172b15;
-  --klob-accent-border: #3b6434;
+  --klob-accent-soft: #0d260d;
+  --klob-accent-border: #00b800;
   --klob-interactive-accent: #00ff00;
   --klob-interactive-accent-hover: #33ff33;
   --klob-text-on-accent: #171717;
+
+  --color-accent: #00ff00;
+  --color-accent-1: #00ff00;
+  --color-accent-2: #70ff70;
+  --interactive-accent: #00ff00;
+  --interactive-accent-hover: #33ff33;
+  --text-on-accent: #171717;
+  --text-accent: #00ff00;
+  --text-accent-hover: #70ff70;
+  --link-color: #00ff00;
+  --link-color-hover: #70ff70;
+  --link-external-color: #00ff00;
+  --link-external-color-hover: #70ff70;
+  --nav-item-color-active: #00ff00;
+  --nav-item-color-selected: #00ff00;
+  --nav-indentation-guide-color: #1f3d1f;
+  --collapse-icon-color: #00cc00;
+  --collapse-icon-color-collapsed: #00ff00;
+  --icon-color-hover: #00ff00;
+  --icon-color-active: #00ff00;
+  --icon-color-focused: #00ff00;
+  --tab-text-color-active: #00ff00;
+  --tab-text-color-focused-active: #00ff00;
+  --tab-text-color-focused-active-current: #00ff00;
+  --list-marker-color: #00ff00;
+  --list-marker-color-hover: #70ff70;
+  --list-marker-color-collapsed: #00b800;
+  --hr-color: #00b800;
+  --scrollbar-thumb-bg: #264226;
+  --scrollbar-active-thumb-bg: #00ff00;
+  --caret-color: #00ff00;
+  --inline-title-color: #00ff00;
+  --h1-color: #00ff00;
+  --h2-color: #4dff4d;
+  --h3-color: #85ff85;
+  --h4-color: #bdffbd;
+  --h5-color: #dcf7dc;
+  --h6-color: #00cc00;
 
   --mono-rgb-0: 23, 23, 23;
   --mono-rgb-100: 238, 238, 234;
@@ -366,7 +447,7 @@ body {
   --text-warning: #f0b429;
   --background-modifier-error: #3b1818;
   --background-modifier-error-hover: #4c2020;
-  --background-modifier-success: #172b15;
+  --background-modifier-success: #0d260d;
 
   --callout-default: 165, 165, 160;
   --callout-info: 110, 168, 254;
@@ -471,6 +552,15 @@ body {
   letter-spacing: -0.06em;
   line-height: 1.1;
   font-weight: 600;
+}
+
+.inline-title {
+  border-bottom: 1px solid var(--klob-accent-border);
+  padding-bottom: 0.25rem;
+}
+
+.cm-formatting-header {
+  color: var(--klob-accent);
 }
 
 :is(.markdown-rendered h2, .HyperMD-header-2, .cm-header-2) {
@@ -638,13 +728,17 @@ input[type="checkbox"]:checked {
 
 .workspace-tab-header.is-active {
   background-color: var(--klob-surface);
-  color: var(--klob-text);
+  color: var(--klob-accent);
   box-shadow: inset 0 -2px 0 var(--klob-accent);
 }
 
 .workspace-tab-header:not(.is-active):hover {
   background-color: var(--klob-hover);
   color: var(--klob-text);
+}
+
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  color: var(--klob-accent);
 }
 
 .clickable-icon.is-active {
@@ -654,6 +748,18 @@ input[type="checkbox"]:checked {
 
 .view-header {
   border-bottom: 1px solid var(--klob-line);
+}
+
+.workspace-leaf.mod-active .view-header {
+  border-bottom-color: var(--klob-accent-border);
+}
+
+.search-input-container input:hover {
+  border-color: var(--klob-accent-border);
+}
+
+.search-input-container::before {
+  background-color: var(--klob-accent);
 }
 
 /* File Explorer & Tree Active State (matching site.css .design-entry[aria-current="page"]) */
@@ -666,14 +772,14 @@ input[type="checkbox"]:checked {
 .nav-file-title.is-active,
 .tree-item-self.is-active {
   background-color: var(--klob-accent-soft);
-  color: var(--klob-text);
+  color: var(--klob-accent);
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--klob-accent);
 }
 
 .nav-file-title.is-active .nav-file-title-content,
 .tree-item-self.is-active .tree-item-inner {
-  color: var(--klob-text);
+  color: var(--klob-accent);
 }
 
 .nav-file-title:hover,
@@ -681,6 +787,14 @@ input[type="checkbox"]:checked {
 .tree-item-self.is-clickable:hover {
   background-color: var(--klob-hover);
   color: var(--klob-text);
+  box-shadow: inset 2px 0 0 var(--klob-accent-border);
+}
+
+/* Guard against stale Konami/cached plugin session variables outside Konami mode */
+html:not(.psychedelic) body:not(.klob-psychedelic) .claudian-session-sidebar .claudian-history-item.active {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-text);
+  box-shadow: inset 2px 0 0 var(--klob-accent);
 }
 
 /* Status Bar */
@@ -790,7 +904,8 @@ body.klob-drafting-grid .workspace-leaf-content[data-type="empty"] {
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian span.cm-inline-code {
   background-color: var(--klob-surface-secondary);
-  border: 1px solid var(--klob-line);
+  color: var(--klob-accent);
+  border: 1px solid var(--klob-accent-border);
   padding: 0.08em 0.28em;
 }
 
@@ -925,10 +1040,15 @@ html:has(> body.klob-psychedelic) {
 
 :is(html.psychedelic, body.klob-psychedelic),
 html.psychedelic body,
+html.psychedelic body.theme-light,
+html.psychedelic body.theme-dark,
 body.klob-psychedelic,
 body.theme-light.klob-psychedelic,
 body.theme-dark.klob-psychedelic {
   color-scheme: light;
+  --accent-h: 135;
+  --accent-s: 100%;
+  --accent-l: 18%;
   --klob-surface: rgb(255 255 255 / 0.8);
   --klob-surface-secondary: rgb(255 255 255 / 0.74);
   --klob-hover: rgb(255 255 255 / 0.58);
@@ -944,6 +1064,39 @@ body.theme-dark.klob-psychedelic {
   --klob-interactive-accent: #005e18;
   --klob-interactive-accent-hover: #004712;
   --klob-text-on-accent: #fafaf8;
+
+  --color-accent: #005e18;
+  --color-accent-1: #005e18;
+  --color-accent-2: #004712;
+  --interactive-accent: #005e18;
+  --interactive-accent-hover: #004712;
+  --text-on-accent: #fafaf8;
+  --link-color: #005e18;
+  --link-color-hover: #004712;
+  --link-external-color: #005e18;
+  --link-external-color-hover: #004712;
+  --inline-title-color: #005e18;
+  --h1-color: #005e18;
+  --h2-color: #004712;
+  --h3-color: #23142d;
+  --h4-color: #23142d;
+  --h5-color: #392544;
+  --h6-color: #005e18;
+  --tab-text-color-active: #005e18;
+  --tab-text-color-focused-active: #005e18;
+  --tab-text-color-focused-active-current: #005e18;
+  --nav-item-color-active: #005e18;
+  --nav-item-color-selected: #005e18;
+  --collapse-icon-color: #005e18;
+  --collapse-icon-color-collapsed: #005e18;
+  --icon-color-hover: #005e18;
+  --icon-color-active: #005e18;
+  --icon-color-focused: #005e18;
+  --list-marker-color: #005e18;
+  --list-marker-color-hover: #004712;
+  --list-marker-color-collapsed: #64866a;
+  --hr-color: #64866a;
+  --caret-color: #005e18;
 
   --mono-rgb-0: 255, 255, 255;
   --mono-rgb-100: 35, 20, 45;
@@ -1077,7 +1230,9 @@ body.klob-psychedelic::before {
 :is(html.psychedelic, body.klob-psychedelic) :is(
   .workspace-tab-header.is-active,
   .empty-state-action,
-  button:not(.mod-cta):not(.mod-warning),
+  .setting-item-control button:not(.mod-cta):not(.mod-warning):not(.clickable-icon),
+  .modal-button-container button:not(.mod-cta):not(.mod-warning):not(.clickable-icon),
+  .empty-state-action-list button:not(.mod-cta):not(.mod-warning):not(.clickable-icon),
   .claudian-input-wrapper,
   .metadata-container,
   .markdown-rendered pre,
