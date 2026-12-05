@@ -244,6 +244,22 @@ describe("KonamiController", () => {
     expect(controller.isActive()).toBe(false);
   });
 
+  it("ignores hidden persistent dialog/menu popovers when matching Konami and Escape", () => {
+    const hiddenDialog = document.createElement("div");
+    hiddenDialog.setAttribute("role", "dialog");
+    hiddenDialog.hidden = true;
+    const displayNoneMenu = document.createElement("div");
+    displayNoneMenu.setAttribute("role", "menu");
+    displayNoneMenu.style.display = "none";
+    document.body.append(hiddenDialog, displayNoneMenu);
+
+    dispatchKeys(document, EXACT_SEQUENCE);
+    expect(controller.isActive()).toBe(true);
+
+    document.dispatchEvent(makeKeyEvent("Escape"));
+    expect(controller.isActive()).toBe(false);
+  });
+
   it("cleans up both classes on cleanup()", () => {
     controller.setActive(true, false);
     expect(controller.isActive()).toBe(true);

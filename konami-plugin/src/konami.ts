@@ -55,6 +55,20 @@ function closestElement(target: EventTarget | null, selector: string): Element |
   return maybeNode.parentElement ? maybeNode.parentElement.closest(selector) : null;
 }
 
+function isElementVisible(element: Element): boolean {
+  if (element.closest("[hidden], .is-hidden, .claudian-hidden")) {
+    return false;
+  }
+  const win = element.ownerDocument?.defaultView;
+  if (win && typeof win.getComputedStyle === "function") {
+    const style = win.getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden") {
+      return false;
+    }
+  }
+  return true;
+}
+
 export class KonamiController {
   private readonly entered: string[] = [];
 
@@ -114,11 +128,16 @@ export class KonamiController {
   }
 
   private hasActiveOverlay(target: EventTarget | null): boolean {
-    return (
-      closestElement(target, ACTIVE_OVERLAY_SELECTOR) !== null ||
-      closestElement(this.doc.activeElement, ACTIVE_OVERLAY_SELECTOR) !== null ||
-      this.doc.querySelector(ACTIVE_OVERLAY_SELECTOR) !== null
-    );
+    const targetOverlay = closestElement(target, ACTIVE_OVERLAY_SELECTOR);
+    if (targetOverlay && isElementVisible(targetOverlay)) return true;
+
+    const focusedOverlay = closestElement(this.doc.activeElement, ACTIVE_OVERLAY_SELECTOR);
+    if (focusedOverlay && isElementVisible(focusedOverlay)) return true;
+
+    for (const candidate of this.doc.querySelectorAll(ACTIVE_OVERLAY_SELECTOR)) {
+      if (isElementVisible(candidate)) return true;
+    }
+    return false;
   }
 
   private isInteractiveTarget(target: EventTarget | null): boolean {
