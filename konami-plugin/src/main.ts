@@ -10,46 +10,6 @@ export default class KlobKonamiPlugin extends Plugin {
       new Notice(message);
     });
 
-    this.addCommand({
-      id: "toggle-konami-rainbow",
-      name: "Toggle konami rainbow effect",
-      callback: () => {
-        this.controller.toggle(true);
-      },
-    });
-
-    const statusBarItem = this.addStatusBarItem();
-    statusBarItem.addClass("klob-konami-status-item");
-
-    const toggleButton = statusBarItem.createEl("button", {
-      type: "button",
-      cls: "klob-konami-toggle",
-      attr: {
-        "aria-label": "Rainbow effect",
-        "aria-pressed": "false",
-        "data-konami-toggle": "",
-        title: "Toggle konami rainbow effect (↑↑↓↓←→←→BA)",
-      },
-    });
-
-    toggleButton.createSpan({
-      cls: "klob-konami-slashes",
-      text: "//",
-      attr: {
-        "aria-hidden": "true",
-        "data-konami-ink": "",
-      },
-    });
-    toggleButton.createSpan({
-      cls: "klob-konami-label",
-      text: "Rainbow",
-    });
-
-    this.registerDomEvent(toggleButton, "click", () => {
-      toggleButton.blur();
-      this.controller.toggle(true);
-    });
-
     this.registerDomEvent(document, "keydown", (event: KeyboardEvent) => {
       this.controller.handleKeyDown(event);
     });

@@ -10,8 +10,8 @@ Architectural light and dark theme for Obsidian following [klob // Standard Desi
   - Sharp `0px` radii, `1px` hairline dividers, tight heading tracking, and `//` chrome separators
   - Style Settings toggles for Konami Mode, heading capitalization, empty-pane drafting grid, and `//` separators
 - `klob konami` (`konami-plugin/`):
-  - Global `Up Up Down Down Left Right Left Right B A` listener outside editable/interactive targets
-  - `Escape` exit (defers to open modals, menus, and prompts), Command Palette toggle, and status bar toggle button
+  - Hidden `Up Up Down Down Left Right Left Right B A` listener outside editable/interactive targets
+  - `Escape` or repeating the sequence exits (defers to open modals, menus, and prompts)
 
 ## Build & Verify
 
