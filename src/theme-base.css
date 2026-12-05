@@ -950,23 +950,32 @@ body.theme-dark.klob-psychedelic {
   --color-base-70: #392544;
   --color-base-100: #23142d;
 
-  --background-primary: rgb(255 255 255 / 0.8);
-  --background-primary-alt: rgb(255 255 255 / 0.58);
-  --background-secondary: rgb(255 255 255 / 0.74);
-  --background-secondary-alt: rgb(255 255 255 / 0.58);
-  --background-modifier-hover: rgb(255 255 255 / 0.58);
-  --background-modifier-form-field: rgb(255 255 255 / 0.88);
+  --background-primary: transparent;
+  --background-primary-alt: rgb(255 255 255 / 0.38);
+  --background-secondary: transparent;
+  --background-secondary-alt: rgb(255 255 255 / 0.32);
+  --background-modifier-hover: rgb(255 255 255 / 0.48);
+  --background-modifier-active-hover: #e2f4df;
+  --background-modifier-form-field: rgb(255 255 255 / 0.82);
   --background-modifier-cover: rgba(35, 20, 45, 0.32);
 
-  --titlebar-background: rgb(255 255 255 / 0.74);
-  --titlebar-background-focused: rgb(255 255 255 / 0.74);
-  --ribbon-background: rgb(255 255 255 / 0.74);
-  --ribbon-background-collapsed: rgb(255 255 255 / 0.74);
+  --titlebar-background: rgb(255 255 255 / 0.28);
+  --titlebar-background-focused: rgb(255 255 255 / 0.28);
+  --ribbon-background: rgb(255 255 255 / 0.28);
+  --ribbon-background-collapsed: rgb(255 255 255 / 0.28);
   --tab-container-background: transparent;
-  --tab-background-active: rgb(255 255 255 / 0.8);
-  --status-bar-background: rgb(255 255 255 / 0.74);
-  --modal-background: rgb(255 255 255 / 0.86);
-  --prompt-background: rgb(255 255 255 / 0.86);
+  --tab-background-active: rgb(255 255 255 / 0.72);
+  --status-bar-background: rgb(255 255 255 / 0.45);
+  --modal-background: rgb(255 255 255 / 0.88);
+  --prompt-background: rgb(255 255 255 / 0.88);
+  --nav-item-background-hover: rgb(255 255 255 / 0.48);
+  --nav-item-background-active: #e2f4df;
+  --nav-item-background-selected: #e2f4df;
+  --nav-item-color: #23142d;
+  --nav-item-color-hover: #23142d;
+  --nav-item-color-active: #23142d;
+  --nav-item-color-selected: #23142d;
+  --claudian-session-background-active: #e2f4df;
 
   --text-normal: #23142d;
   --text-muted: #4a3550;
@@ -1008,43 +1017,125 @@ body.klob-psychedelic::before {
   animation: klob-rainbow-flow 24s linear infinite;
 }
 
-/* Keep workspace shell strictly above z-index: 0 backdrop and prevent stacked alpha washout */
-:is(html.psychedelic, body.klob-psychedelic) .app-container {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-}
-
+/* Keep all structural layout shells strictly transparent so the vivid rainbow shows evenly without stacked white washout */
 :is(html.psychedelic, body.klob-psychedelic) :is(
+  .app-container,
   .horizontal-main-container,
   .workspace,
   .workspace-split,
+  .workspace-split.mod-root,
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split,
   .workspace-tabs,
   .workspace-tab-container,
   .workspace-leaf,
+  .workspace-leaf-content,
+  .workspace-leaf-content[data-type="empty"],
+  .workspace-leaf-content[data-type="empty"] .view-content,
   .view-content,
+  .view-header,
+  .empty-state,
   .markdown-source-view,
   .markdown-preview-view,
   .cm-editor,
-  .cm-scroller
+  .cm-scroller,
+  .claudian-container,
+  .claudian-chat-panel,
+  .claudian-session-sidebar,
+  .claudian-messages
 ) {
   background: transparent;
+  background-color: transparent;
 }
 
-:is(html.psychedelic, body.klob-psychedelic) .workspace-split.mod-root .workspace-leaf-content {
-  background: rgb(255 255 255 / 0.8);
+:is(html.psychedelic, body.klob-psychedelic) .app-container {
+  position: relative;
+  z-index: 1;
 }
 
-:is(html.psychedelic, body.klob-psychedelic) :is(.mod-left-split, .mod-right-split) .workspace-leaf-content,
-:is(html.psychedelic, body.klob-psychedelic) .titlebar,
-:is(html.psychedelic, body.klob-psychedelic) .workspace-ribbon,
-:is(html.psychedelic, body.klob-psychedelic) .workspace-tab-header-container,
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .titlebar,
+  .workspace-ribbon,
+  .workspace-tab-header-container
+) {
+  background: rgb(255 255 255 / 0.28);
+  background-color: rgb(255 255 255 / 0.28);
+}
+
 :is(html.psychedelic, body.klob-psychedelic) .status-bar {
-  background: rgb(255 255 255 / 0.74);
+  background: rgb(255 255 255 / 0.55);
+  background-color: rgb(255 255 255 / 0.55);
 }
 
-:is(html.psychedelic, body.klob-psychedelic) .view-header {
-  background: transparent;
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .workspace-tab-header.is-active,
+  .empty-state-action,
+  button:not(.mod-cta):not(.mod-warning),
+  .claudian-input-wrapper,
+  .metadata-container,
+  .markdown-rendered pre,
+  .markdown-rendered blockquote
+) {
+  background-color: rgb(255 255 255 / 0.72);
+}
+
+:is(html.psychedelic, body.klob-psychedelic) .claudian-input-wrapper {
+  border-color: rgb(35 20 45 / 0.34);
+}
+
+/* Override dark-mode Claudian tokens when host stays in body.theme-dark */
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .claudian-container,
+  .claudian-settings,
+  .claudian-inline-input-container,
+  .claudian-inline-menu-layer
+) {
+  --claudian-brand-neutral: #23142d;
+  --claudian-brand-neutral-rgb: 35, 20, 45;
+  --claudian-brand-codex: #23142d;
+  --claudian-brand-codex-rgb: 35, 20, 45;
+  --claudian-brand-opencode: #392544;
+  --claudian-brand-opencode-rgb: 57, 37, 68;
+  --claudian-brand-pi: #23142d;
+  --claudian-brand-pi-rgb: 35, 20, 45;
+  --claudian-brand-grok: #23142d;
+  --claudian-brand-grok-rgb: 35, 20, 45;
+  --claudian-selection-check: #005e18;
+  --claudian-session-background-active: #e2f4df;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .claudian-session-sidebar .claudian-history-item.active,
+  .claudian-history-item.active
+) {
+  background-color: #e2f4df;
+  color: #23142d;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) .claudian-message-user > .claudian-message-content {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(35 20 45 / 0.24);
+  color: #23142d;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .claudian-code-wrapper pre,
+  .claudian-message-content pre
+) {
+  background: rgb(255 255 255 / 0.68);
+  border: 1px solid rgb(35 20 45 / 0.22);
+  color: #23142d;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .claudian-session-metadata-popover,
+  .claudian-nav-dropup-menu,
+  .claudian-nav-toc-popover,
+  .claudian-resume-dropdown,
+  .claudian-toolbar-popover
+) {
+  background-color: rgb(255 255 255 / 0.9);
+  color: #23142d;
 }
 
 :is(html.psychedelic, body.klob-psychedelic) .view-header-title-container:not(.mod-at-end)::after {
@@ -1052,7 +1143,7 @@ body.klob-psychedelic::before {
 }
 
 :is(html.psychedelic, body.klob-psychedelic) :is(.modal, .prompt, .menu, .notice, .suggestion-container, .popover) {
-  background-color: rgb(255 255 255 / 0.86);
+  background-color: rgb(255 255 255 / 0.88);
   backdrop-filter: blur(8px);
 }
 
