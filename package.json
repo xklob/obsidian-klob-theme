@@ -1,0 +1,21 @@
+{
+  "name": "obsidian-klob-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "klob standard architectural Obsidian theme and companion Konami code micro-plugin.",
+  "author": "xklob",
+  "license": "MIT",
+  "scripts": {
+    "build:theme": "node scripts/build-theme.mjs",
+    "verify:theme": "node scripts/verify-theme.mjs",
+    "build:plugin": "npm --prefix konami-plugin run build",
+    "test:plugin": "npm --prefix konami-plugin test",
+    "typecheck:plugin": "npm --prefix konami-plugin run typecheck",
+    "build": "npm run build:theme && npm run build:plugin",
+    "verify": "npm run verify:theme && npm run typecheck:plugin && npm run test:plugin"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "js-yaml": "^4.1.0"
+  }
+}

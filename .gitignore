@@ -1,0 +1,4 @@
+node_modules/
+konami-plugin/node_modules/
+.DS_Store
+*.log

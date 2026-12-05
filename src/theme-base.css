@@ -1,0 +1,1138 @@
+/* @settings
+
+name: klob standard
+id: klob-standard-settings
+settings:
+  -
+    id: klob-features
+    title: Standard Design
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: klob-psychedelic
+    title: Konami Mode (Rainbow Effect)
+    description: Activate the psychedelic rainbow backdrop and light ink palette (same effect as Up Up Down Down Left Right Left Right B A).
+    type: class-toggle
+    default: false
+  -
+    id: klob-capitalize-headings
+    title: Capitalize Headings
+    description: Apply title-case capitalization to note headings.
+    type: class-toggle
+    default: false
+  -
+    id: klob-drafting-grid
+    title: Drafting Grid on Empty Panes
+    description: Show a 20 px architectural drafting grid on empty tabs.
+    type: class-toggle
+    default: false
+  -
+    id: klob-double-slash-chrome
+    title: Double-Slash (//) Chrome Separators
+    description: Use // separators in view header breadcrumbs and status bar items.
+    type: class-toggle
+    default: true
+
+*/
+
+/* @klob-font-face */
+
+:root {
+  --klob-font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --klob-font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --klob-brand-green: #00ff00;
+  --klob-brand-green-dark: #007500;
+  --klob-ink-dark: #171717;
+  --klob-ink-light: #fafaf8;
+}
+
+body {
+  /* Typography */
+  --font-interface-theme: var(--klob-font-sans);
+  --font-text-theme: var(--klob-font-sans);
+  --font-monospace-theme: var(--klob-font-mono);
+  --font-interface: var(--klob-font-sans);
+  --font-text: var(--klob-font-sans);
+  --font-monospace: var(--klob-font-mono);
+  --bold-weight: 600;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.1;
+  --h2-line-height: 1.15;
+  --h3-line-height: 1.25;
+  --h4-line-height: 1.3;
+  --h5-line-height: 1.35;
+  --h6-line-height: 1.4;
+
+  /* Sharp 0px architectural geometry */
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --button-radius: 0px;
+  --input-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-curve: 0px;
+  --tag-radius: 0px;
+  --checkbox-radius: 0px;
+  --toggle-radius: 0px;
+  --toggle-thumb-radius: 0px;
+  --slider-thumb-radius: 0px;
+  --callout-radius: 0px;
+  --modal-radius: 0px;
+  --clickable-icon-radius: 0px;
+  --status-bar-radius: 0px;
+  --pill-radius: 0px;
+
+  /* Hairline 1px borders and flat elevation */
+  --border-width: 1px;
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --tab-outline-width: 1px;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+  --titlebar-border-width: 1px;
+  --status-bar-border-width: 1px 0 0 1px;
+  --table-border-width: 1px;
+  --table-header-border-width: 1px;
+  --callout-border-width: 1px;
+  --tag-border-width: 1px;
+  --blockquote-border-thickness: 2px;
+  --nav-indentation-guide-width: 1px;
+  --shadow-s: none;
+  --shadow-l: 0 0 0 1px var(--klob-line-strong);
+
+  /* Semantic surface, ink, and accent bridge */
+  --background-primary: var(--klob-surface);
+  --background-primary-alt: var(--klob-hover);
+  --background-secondary: var(--klob-surface-secondary);
+  --background-secondary-alt: var(--klob-hover);
+  --background-modifier-hover: var(--klob-hover);
+  --background-modifier-active-hover: var(--klob-accent-soft);
+  --background-modifier-border: var(--klob-line);
+  --background-modifier-border-hover: var(--klob-line-strong);
+  --background-modifier-border-focus: var(--klob-accent);
+  --background-modifier-form-field: var(--klob-surface);
+  --background-modifier-message: var(--klob-surface);
+  --background-modifier-box-shadow: transparent;
+
+  --titlebar-background: var(--klob-surface-secondary);
+  --titlebar-background-focused: var(--klob-surface-secondary);
+  --titlebar-border-color: var(--klob-line);
+  --titlebar-text-color: var(--klob-muted);
+  --titlebar-text-color-focused: var(--klob-text);
+
+  --ribbon-background: var(--klob-surface-secondary);
+  --ribbon-background-collapsed: var(--klob-surface-secondary);
+
+  --tab-container-background: var(--klob-surface-secondary);
+  --tab-background-active: var(--klob-surface);
+  --tab-divider-color: var(--klob-line);
+  --tab-outline-color: var(--klob-line);
+  --tab-text-color: var(--klob-muted);
+  --tab-text-color-active: var(--klob-text);
+  --tab-text-color-focused: var(--klob-muted);
+  --tab-text-color-focused-active: var(--klob-text);
+  --tab-text-color-focused-active-current: var(--klob-text);
+  --tab-text-color-focused-highlighted: var(--klob-accent);
+
+  --divider-color: var(--klob-line);
+  --divider-color-hover: var(--klob-accent);
+
+  --status-bar-background: var(--klob-surface-secondary);
+  --status-bar-border-color: var(--klob-line);
+  --status-bar-text-color: var(--klob-muted);
+
+  --modal-background: var(--klob-surface);
+  --modal-border-color: var(--klob-line-strong);
+  --prompt-border-color: var(--klob-accent-border);
+
+  --text-normal: var(--klob-text);
+  --text-muted: var(--klob-muted);
+  --text-faint: var(--klob-faint);
+  --text-accent: var(--klob-accent);
+  --text-accent-hover: var(--klob-accent-hover);
+
+  --link-color: var(--klob-accent);
+  --link-color-hover: var(--klob-accent-hover);
+  --link-external-color: var(--klob-accent);
+  --link-external-color-hover: var(--klob-accent-hover);
+  --link-unresolved-color: var(--klob-muted);
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+
+  --interactive-normal: var(--klob-surface);
+  --interactive-hover: var(--klob-hover);
+  --interactive-accent: var(--klob-interactive-accent);
+  --interactive-accent-hover: var(--klob-interactive-accent-hover);
+  --text-on-accent: var(--klob-text-on-accent);
+  --text-on-accent-inverted: var(--klob-ink-dark);
+
+  --color-accent: var(--klob-accent);
+  --color-accent-1: var(--klob-accent);
+  --color-accent-2: var(--klob-accent-hover);
+
+  --nav-item-color: var(--klob-text);
+  --nav-item-color-hover: var(--klob-text);
+  --nav-item-color-active: var(--klob-text);
+  --nav-item-color-selected: var(--klob-text);
+  --nav-item-color-highlighted: var(--klob-accent);
+  --nav-item-background-hover: var(--klob-hover);
+  --nav-item-background-active: var(--klob-accent-soft);
+  --nav-item-background-selected: var(--klob-accent-soft);
+  --nav-indentation-guide-color: var(--klob-line);
+  --collapse-icon-color: var(--klob-muted);
+  --collapse-icon-color-collapsed: var(--klob-accent);
+
+  --icon-color: var(--klob-muted);
+  --icon-color-hover: var(--klob-text);
+  --icon-color-active: var(--klob-accent);
+  --icon-color-focused: var(--klob-accent);
+
+  --checkbox-color: var(--klob-interactive-accent);
+  --checkbox-color-hover: var(--klob-interactive-accent-hover);
+  --checkbox-border-color: var(--klob-muted);
+  --checkbox-border-color-hover: var(--klob-accent);
+  --checkbox-marker-color: var(--klob-text-on-accent);
+  --checklist-done-color: var(--klob-muted);
+
+  --tag-background: var(--klob-accent-soft);
+  --tag-background-hover: var(--klob-accent-soft);
+  --tag-color: var(--klob-accent);
+  --tag-color-hover: var(--klob-accent-hover);
+  --tag-border-color: var(--klob-accent-border);
+  --tag-border-color-hover: var(--klob-accent);
+
+  --metadata-label-text-color: var(--klob-muted);
+  --metadata-input-text-color: var(--klob-text);
+  --metadata-border-color: var(--klob-line);
+  --metadata-property-background-hover: var(--klob-hover);
+  --metadata-property-background-active: var(--klob-accent-soft);
+
+  --code-background: var(--klob-surface-secondary);
+  --code-normal: var(--klob-text);
+  --code-comment: var(--klob-muted);
+
+  --table-background: var(--klob-surface);
+  --table-border-color: var(--klob-line);
+  --table-header-background: var(--klob-surface-secondary);
+  --table-header-background-hover: var(--klob-hover);
+  --table-header-border-color: var(--klob-line-strong);
+  --table-header-color: var(--klob-text);
+  --table-row-alt-background: var(--klob-surface-secondary);
+  --table-row-background-hover: var(--klob-hover);
+
+  --blockquote-background-color: var(--klob-surface-secondary);
+  --blockquote-border-color: var(--klob-accent);
+  --blockquote-color: var(--klob-text);
+
+  --slider-track-background: var(--klob-line);
+  --slider-thumb-border-color: var(--klob-accent);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--klob-line);
+  --scrollbar-active-thumb-bg: var(--klob-muted);
+
+  --graph-line: var(--klob-line-strong);
+  --graph-node: var(--klob-muted);
+  --graph-node-focused: var(--klob-accent);
+  --graph-node-tag: var(--klob-accent);
+  --graph-node-attachment: var(--klob-accent-border);
+  --graph-node-unresolved: var(--klob-line-strong);
+  --graph-text: var(--klob-text);
+
+  --canvas-background: var(--klob-surface);
+  --canvas-dot-pattern: var(--klob-line);
+}
+
+/* Light Palette */
+.theme-light {
+  color-scheme: light;
+  --klob-surface: #fafaf8;
+  --klob-surface-secondary: #f4f4ef;
+  --klob-hover: #f0f0eb;
+  --klob-text: #202020;
+  --klob-muted: #686862;
+  --klob-faint: #7c7c75;
+  --klob-line: #deded7;
+  --klob-line-strong: #c2c2b9;
+  --klob-accent: #007500;
+  --klob-accent-hover: #005800;
+  --klob-accent-soft: #ecf8e8;
+  --klob-accent-border: #8bbf82;
+  --klob-interactive-accent: #007500;
+  --klob-interactive-accent-hover: #005800;
+  --klob-text-on-accent: #fafaf8;
+
+  --mono-rgb-0: 250, 250, 248;
+  --mono-rgb-100: 32, 32, 32;
+  --color-base-00: #fafaf8;
+  --color-base-05: #f4f4ef;
+  --color-base-10: #f0f0eb;
+  --color-base-20: #eaeae3;
+  --color-base-25: #e4e4dc;
+  --color-base-30: #deded7;
+  --color-base-35: #d0d0c8;
+  --color-base-40: #b8b8af;
+  --color-base-50: #8e8e86;
+  --color-base-60: #686862;
+  --color-base-70: #4a4a45;
+  --color-base-100: #202020;
+
+  --background-modifier-cover: rgba(23, 23, 23, 0.45);
+  --text-selection: rgba(0, 255, 0, 0.28);
+  --text-highlight-bg: rgba(0, 255, 0, 0.24);
+  --text-highlight-bg-active: rgba(0, 255, 0, 0.42);
+  --highlight-mix-blend-mode: normal;
+
+  --text-error: #b42318;
+  --text-success: #007500;
+  --text-warning: #9a5b00;
+  --background-modifier-error: #fdeceb;
+  --background-modifier-error-hover: #fbd5d2;
+  --background-modifier-success: #ecf8e8;
+
+  --callout-default: 104, 104, 98;
+  --callout-info: 23, 92, 211;
+  --callout-tip: 0, 117, 0;
+  --callout-success: 0, 117, 0;
+  --callout-warning: 154, 91, 0;
+  --callout-error: 180, 35, 24;
+  --callout-question: 104, 104, 98;
+  --callout-quote: 104, 104, 98;
+  --callout-important: 0, 117, 0;
+  --callout-todo: 0, 117, 0;
+  --callout-summary: 23, 92, 211;
+  --callout-example: 104, 104, 98;
+  --callout-fail: 180, 35, 24;
+  --callout-bug: 180, 35, 24;
+}
+
+/* Dark Palette */
+.theme-dark {
+  color-scheme: dark;
+  --klob-surface: #171717;
+  --klob-surface-secondary: #121212;
+  --klob-hover: #222220;
+  --klob-text: #eeeeea;
+  --klob-muted: #a5a5a0;
+  --klob-faint: #7d7d78;
+  --klob-line: #363634;
+  --klob-line-strong: #52524f;
+  --klob-accent: #00ff00;
+  --klob-accent-hover: #70ff70;
+  --klob-accent-soft: #172b15;
+  --klob-accent-border: #3b6434;
+  --klob-interactive-accent: #00ff00;
+  --klob-interactive-accent-hover: #33ff33;
+  --klob-text-on-accent: #171717;
+
+  --mono-rgb-0: 23, 23, 23;
+  --mono-rgb-100: 238, 238, 234;
+  --color-base-00: #121212;
+  --color-base-05: #171717;
+  --color-base-10: #1c1c1a;
+  --color-base-20: #222220;
+  --color-base-25: #292927;
+  --color-base-30: #363634;
+  --color-base-35: #454542;
+  --color-base-40: #5a5a56;
+  --color-base-50: #7d7d78;
+  --color-base-60: #a5a5a0;
+  --color-base-70: #c8c8c2;
+  --color-base-100: #eeeeea;
+
+  --background-modifier-cover: rgba(0, 0, 0, 0.65);
+  --text-selection: rgba(0, 255, 0, 0.24);
+  --text-highlight-bg: rgba(0, 255, 0, 0.2);
+  --text-highlight-bg-active: rgba(0, 255, 0, 0.36);
+  --highlight-mix-blend-mode: normal;
+
+  --text-error: #ff6b6b;
+  --text-success: #00ff00;
+  --text-warning: #f0b429;
+  --background-modifier-error: #3b1818;
+  --background-modifier-error-hover: #4c2020;
+  --background-modifier-success: #172b15;
+
+  --callout-default: 165, 165, 160;
+  --callout-info: 110, 168, 254;
+  --callout-tip: 0, 255, 0;
+  --callout-success: 0, 255, 0;
+  --callout-warning: 240, 180, 41;
+  --callout-error: 255, 107, 107;
+  --callout-question: 165, 165, 160;
+  --callout-quote: 165, 165, 160;
+  --callout-important: 0, 255, 0;
+  --callout-todo: 0, 255, 0;
+  --callout-summary: 110, 168, 254;
+  --callout-example: 165, 165, 160;
+  --callout-fail: 255, 107, 107;
+  --callout-bug: 255, 107, 107;
+}
+
+/* Selection & Focus */
+::selection,
+.markdown-rendered ::selection,
+input::selection,
+textarea::selection {
+  background-color: var(--klob-brand-green);
+  color: var(--klob-ink-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--klob-accent);
+  outline-offset: 2px;
+}
+
+:is(
+  .menu-item,
+  .suggestion-item,
+  .workspace-tab-header,
+  .nav-file-title,
+  .nav-folder-title,
+  .tree-item-self
+):focus-visible {
+  outline-offset: -2px;
+}
+
+/* Sharp 0px Radii Enforcement */
+:is(
+  button,
+  input,
+  textarea,
+  select,
+  .dropdown,
+  .checkbox-container,
+  .checkbox-container::after,
+  .workspace-tab-header,
+  .workspace-tab-header-inner,
+  .menu,
+  .menu-item,
+  .modal,
+  .prompt,
+  .suggestion-container,
+  .suggestion-item,
+  .popover,
+  .notice,
+  .tooltip,
+  .callout,
+  .tag,
+  a.tag,
+  .cm-hashtag,
+  .multi-select-pill,
+  .metadata-container,
+  .metadata-property,
+  .markdown-rendered pre,
+  .markdown-rendered code,
+  .cm-inline-code,
+  .clickable-icon,
+  .nav-file-title,
+  .nav-folder-title,
+  .tree-item-self,
+  .status-bar,
+  .search-input-container input,
+  .setting-hotkey
+) {
+  border-radius: 0;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none;
+}
+
+/* Typography & Tight Heading Tracking */
+body {
+  font-family: var(--klob-font-sans);
+  color: var(--klob-text);
+  background-color: var(--klob-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+:is(.markdown-rendered h1, .HyperMD-header-1, .cm-header-1, .inline-title, .modal-title) {
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+:is(.markdown-rendered h2, .HyperMD-header-2, .cm-header-2) {
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+:is(.markdown-rendered h3, .HyperMD-header-3, .cm-header-3) {
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+:is(
+  .markdown-rendered h4,
+  .markdown-rendered h5,
+  .markdown-rendered h6,
+  .HyperMD-header-4,
+  .HyperMD-header-5,
+  .HyperMD-header-6,
+  .cm-header-4,
+  .cm-header-5,
+  .cm-header-6
+) {
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+body.klob-capitalize-headings :is(
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4,
+  .markdown-rendered h5,
+  .markdown-rendered h6,
+  .HyperMD-header,
+  .cm-header,
+  .inline-title
+) {
+  text-transform: capitalize;
+}
+
+/* Controls & Form Inputs */
+button.mod-cta,
+.modal-button-container button.mod-cta {
+  background-color: var(--klob-brand-green);
+  color: var(--klob-ink-dark);
+  border: 1px solid var(--klob-brand-green-dark);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+button.mod-cta:hover,
+.modal-button-container button.mod-cta:hover {
+  background-color: var(--klob-ink-dark);
+  color: var(--klob-brand-green);
+  border-color: var(--klob-brand-green);
+}
+
+button.mod-cta:disabled,
+.modal-button-container button.mod-cta:disabled {
+  background-color: var(--klob-hover);
+  color: var(--klob-muted);
+  border-color: var(--klob-line);
+  cursor: default;
+}
+
+:is(.setting-item-control, .modal-button-container, .empty-state-action-list)
+  button:not(.mod-cta):not(.mod-warning):not(.clickable-icon) {
+  background-color: var(--klob-surface);
+  color: var(--klob-text);
+  border: 1px solid var(--klob-line);
+  font-weight: 500;
+}
+
+:is(.setting-item-control, .modal-button-container, .empty-state-action-list)
+  button:not(.mod-cta):not(.mod-warning):not(.clickable-icon):hover {
+  background-color: var(--klob-hover);
+  border-color: var(--klob-muted);
+}
+
+:is(
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  input[type="url"],
+  textarea,
+  select.dropdown
+) {
+  background-color: var(--klob-surface);
+  color: var(--klob-text);
+  border: 1px solid var(--klob-line);
+}
+
+:is(
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  input[type="url"],
+  textarea,
+  select.dropdown
+):focus {
+  border-color: var(--klob-accent);
+  box-shadow: none;
+}
+
+input[type="range"] {
+  accent-color: var(--klob-accent);
+}
+
+.checkbox-container {
+  background-color: var(--klob-hover);
+  border: 1px solid var(--klob-line-strong);
+  box-shadow: none;
+}
+
+.checkbox-container::after {
+  background-color: var(--klob-text);
+  box-shadow: none;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--klob-interactive-accent);
+  border-color: var(--klob-interactive-accent);
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--klob-text-on-accent);
+}
+
+input[type="checkbox"] {
+  border: 1px solid var(--klob-muted);
+  background-color: var(--klob-surface);
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--klob-accent);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--klob-interactive-accent);
+  border-color: var(--klob-interactive-accent);
+}
+
+/* Workspace Chrome, Hairline Borders, Tabs, and File Explorer */
+.titlebar {
+  border-bottom: 1px solid var(--klob-line);
+}
+
+.workspace-ribbon {
+  border-right: 1px solid var(--klob-line);
+}
+
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--klob-line);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--klob-surface);
+  color: var(--klob-text);
+  box-shadow: inset 0 -2px 0 var(--klob-accent);
+}
+
+.workspace-tab-header:not(.is-active):hover {
+  background-color: var(--klob-hover);
+  color: var(--klob-text);
+}
+
+.clickable-icon.is-active {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+}
+
+.view-header {
+  border-bottom: 1px solid var(--klob-line);
+}
+
+/* File Explorer & Tree Active State (matching site.css .design-entry[aria-current="page"]) */
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+  border: 0;
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-text);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--klob-accent);
+}
+
+.nav-file-title.is-active .nav-file-title-content,
+.tree-item-self.is-active .tree-item-inner {
+  color: var(--klob-text);
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover,
+.tree-item-self.is-clickable:hover {
+  background-color: var(--klob-hover);
+  color: var(--klob-text);
+}
+
+/* Status Bar */
+.status-bar {
+  border-top: 1px solid var(--klob-line);
+  border-left: 1px solid var(--klob-line);
+  background-color: var(--klob-surface-secondary);
+  color: var(--klob-muted);
+}
+
+.status-bar-item.mod-clickable:hover {
+  background-color: var(--klob-hover);
+  color: var(--klob-accent);
+}
+
+/* Double-Slash (//) Chrome Separators (never alters note content) */
+:is(body:not(.css-settings-manager), body.klob-double-slash-chrome) .view-header-breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 0;
+  line-height: 1;
+}
+
+:is(body:not(.css-settings-manager), body.klob-double-slash-chrome) .view-header-breadcrumb-separator::before {
+  content: "//";
+  font-family: var(--klob-font-mono);
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--klob-accent);
+}
+
+:is(body:not(.css-settings-manager), body.klob-double-slash-chrome)
+  .status-bar > .status-bar-item:not(:empty) + .status-bar-item:not(:empty):not(.klob-konami-status-item)::before {
+  content: "//";
+  font-family: var(--klob-font-mono);
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--klob-accent);
+  opacity: 0.82;
+  margin-inline-end: 0.55em;
+  pointer-events: none;
+}
+
+/* Drafting Grid on Empty Panes */
+body.klob-drafting-grid .workspace-leaf-content[data-type="empty"] {
+  background-image:
+    linear-gradient(to right, var(--klob-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--klob-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center center;
+}
+
+/* Note Content: Properties, Callouts, Tables, Code, Tags, Blockquotes */
+.metadata-container {
+  border: 1px solid var(--klob-line);
+  background-color: var(--klob-surface-secondary);
+  padding: 0.65rem 0.85rem;
+}
+
+.metadata-property {
+  border-bottom: 1px solid var(--klob-line);
+}
+
+.metadata-property:last-child {
+  border-bottom: 0;
+}
+
+.multi-select-pill {
+  border: 1px solid var(--klob-accent-border);
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+}
+
+.callout {
+  border: 1px solid var(--klob-line);
+  border-left: 3px solid rgb(var(--callout-color));
+  background-color: rgba(var(--callout-color), 0.08);
+  padding: 0.75rem 1rem;
+}
+
+.callout-title {
+  font-weight: 600;
+}
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  border: 1px solid var(--klob-line);
+}
+
+.markdown-rendered :is(th, td) {
+  border: 1px solid var(--klob-line);
+}
+
+.markdown-rendered th {
+  background-color: var(--klob-surface-secondary);
+  border-bottom: 1px solid var(--klob-line-strong);
+  font-weight: 600;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--klob-line);
+  background-color: var(--klob-surface-secondary);
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--klob-surface-secondary);
+  border: 1px solid var(--klob-line);
+  padding: 0.08em 0.28em;
+}
+
+.markdown-rendered pre > code {
+  border: 0;
+  padding: 0;
+}
+
+.markdown-rendered pre button.copy-code-button {
+  border: 1px solid var(--klob-line);
+  background-color: var(--klob-surface);
+  color: var(--klob-muted);
+}
+
+.markdown-rendered pre button.copy-code-button:hover {
+  border-color: var(--klob-accent);
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+}
+
+a.tag {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+  border: 1px solid var(--klob-accent-border);
+  padding: 0.08em 0.42em;
+  text-decoration: none;
+}
+
+a.tag:hover {
+  border-color: var(--klob-accent);
+  color: var(--klob-accent-hover);
+}
+
+.cm-s-obsidian span.cm-hashtag {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+  border-top: 1px solid var(--klob-accent-border);
+  border-bottom: 1px solid var(--klob-accent-border);
+}
+
+.cm-s-obsidian span.cm-hashtag-begin {
+  border-left: 1px solid var(--klob-accent-border);
+  padding-left: 0.32em;
+}
+
+.cm-s-obsidian span.cm-hashtag-end {
+  border-right: 1px solid var(--klob-accent-border);
+  padding-right: 0.36em;
+}
+
+.markdown-rendered blockquote {
+  border-left: 2px solid var(--klob-accent);
+  background-color: var(--klob-surface-secondary);
+  padding: 0.55rem 0.95rem;
+}
+
+/* Overlays: Search, Quick Switcher, Command Palette, Modals, Menus, Notices */
+.modal,
+.prompt,
+.suggestion-container,
+.popover {
+  background-color: var(--klob-surface);
+  border: 1px solid var(--klob-line-strong);
+  box-shadow: none;
+}
+
+.menu {
+  background-color: var(--klob-surface);
+  border: 1px solid var(--klob-accent-border);
+  box-shadow: none;
+}
+
+.menu-separator {
+  border-bottom: 1px solid var(--klob-line);
+}
+
+.menu-item.selected,
+.menu-item:hover,
+.suggestion-item.is-selected {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+}
+
+.suggestion-item.is-selected {
+  box-shadow: inset 2px 0 0 var(--klob-accent);
+}
+
+.notice {
+  background-color: var(--klob-surface);
+  color: var(--klob-text);
+  border: 1px solid var(--klob-accent);
+  box-shadow: none;
+}
+
+.setting-item {
+  border-top: 1px solid var(--klob-line);
+}
+
+.vertical-tab-header {
+  border-right: 1px solid var(--klob-line);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-text);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--klob-accent);
+}
+
+/* Search Pane Highlights */
+.search-result-file-match-replace-button {
+  border: 1px solid var(--klob-line);
+  background-color: var(--klob-surface);
+}
+
+.search-result-file-matched-text {
+  background-color: var(--klob-accent-soft);
+  color: var(--klob-accent);
+  border-bottom: 1px solid var(--klob-accent-border);
+}
+
+/* ============================================================================
+   Konami Code Easter Egg // Faithful port of design.klob.io/assets/konami.css
+   Supports both JS sequence (`html.psychedelic`) and Style Settings (`body.klob-psychedelic`)
+   ============================================================================ */
+
+html.psychedelic,
+html:has(> body.klob-psychedelic) {
+  color-scheme: light;
+  background: #f2d6de;
+}
+
+:is(html.psychedelic, body.klob-psychedelic),
+html.psychedelic body,
+body.klob-psychedelic,
+body.theme-light.klob-psychedelic,
+body.theme-dark.klob-psychedelic {
+  color-scheme: light;
+  --klob-surface: rgb(255 255 255 / 0.8);
+  --klob-surface-secondary: rgb(255 255 255 / 0.74);
+  --klob-hover: rgb(255 255 255 / 0.58);
+  --klob-text: #23142d;
+  --klob-muted: #4a3550;
+  --klob-faint: #67506d;
+  --klob-line: rgb(35 20 45 / 0.32);
+  --klob-line-strong: rgb(35 20 45 / 0.48);
+  --klob-accent: #005e18;
+  --klob-accent-hover: #004712;
+  --klob-accent-soft: #e2f4df;
+  --klob-accent-border: #64866a;
+  --klob-interactive-accent: #005e18;
+  --klob-interactive-accent-hover: #004712;
+  --klob-text-on-accent: #fafaf8;
+
+  --mono-rgb-0: 255, 255, 255;
+  --mono-rgb-100: 35, 20, 45;
+  --color-base-00: rgb(255 255 255 / 0.8);
+  --color-base-05: rgb(255 255 255 / 0.74);
+  --color-base-10: rgb(255 255 255 / 0.58);
+  --color-base-20: rgb(255 255 255 / 0.58);
+  --color-base-30: rgb(35 20 45 / 0.32);
+  --color-base-50: #67506d;
+  --color-base-60: #4a3550;
+  --color-base-70: #392544;
+  --color-base-100: #23142d;
+
+  --background-primary: rgb(255 255 255 / 0.8);
+  --background-primary-alt: rgb(255 255 255 / 0.58);
+  --background-secondary: rgb(255 255 255 / 0.74);
+  --background-secondary-alt: rgb(255 255 255 / 0.58);
+  --background-modifier-hover: rgb(255 255 255 / 0.58);
+  --background-modifier-form-field: rgb(255 255 255 / 0.88);
+  --background-modifier-cover: rgba(35, 20, 45, 0.32);
+
+  --titlebar-background: rgb(255 255 255 / 0.74);
+  --titlebar-background-focused: rgb(255 255 255 / 0.74);
+  --ribbon-background: rgb(255 255 255 / 0.74);
+  --ribbon-background-collapsed: rgb(255 255 255 / 0.74);
+  --tab-container-background: transparent;
+  --tab-background-active: rgb(255 255 255 / 0.8);
+  --status-bar-background: rgb(255 255 255 / 0.74);
+  --modal-background: rgb(255 255 255 / 0.86);
+  --prompt-background: rgb(255 255 255 / 0.86);
+
+  --text-normal: #23142d;
+  --text-muted: #4a3550;
+  --text-faint: #67506d;
+  --text-accent: #005e18;
+  --text-accent-hover: #004712;
+  --text-selection: rgba(0, 255, 0, 0.28);
+  --text-highlight-bg: rgba(0, 255, 0, 0.24);
+  --text-error: #9e1c24;
+  --text-success: #005e18;
+  --text-warning: #874d00;
+
+  --callout-default: 74, 53, 80;
+  --callout-info: 23, 82, 184;
+  --callout-tip: 0, 94, 24;
+  --callout-success: 0, 94, 24;
+  --callout-warning: 135, 77, 0;
+  --callout-error: 158, 28, 36;
+  --callout-important: 0, 94, 24;
+  --callout-todo: 0, 94, 24;
+}
+
+html.psychedelic body,
+body.klob-psychedelic {
+  isolation: isolate;
+  background: transparent;
+  color: var(--klob-text);
+}
+
+html.psychedelic body::before,
+body.klob-psychedelic::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ff8cc8, #ffbc78, #ffe783, #a0f793, #6eecd8, #8db9ff, #c99cff);
+  background-size: 170% 170%;
+  animation: klob-rainbow-flow 24s linear infinite;
+}
+
+/* Keep workspace shell strictly above z-index: 0 backdrop and prevent stacked alpha washout */
+:is(html.psychedelic, body.klob-psychedelic) .app-container {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  .horizontal-main-container,
+  .workspace,
+  .workspace-split,
+  .workspace-tabs,
+  .workspace-tab-container,
+  .workspace-leaf,
+  .view-content,
+  .markdown-source-view,
+  .markdown-preview-view,
+  .cm-editor,
+  .cm-scroller
+) {
+  background: transparent;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) .workspace-split.mod-root .workspace-leaf-content {
+  background: rgb(255 255 255 / 0.8);
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(.mod-left-split, .mod-right-split) .workspace-leaf-content,
+:is(html.psychedelic, body.klob-psychedelic) .titlebar,
+:is(html.psychedelic, body.klob-psychedelic) .workspace-ribbon,
+:is(html.psychedelic, body.klob-psychedelic) .workspace-tab-header-container,
+:is(html.psychedelic, body.klob-psychedelic) .status-bar {
+  background: rgb(255 255 255 / 0.74);
+}
+
+:is(html.psychedelic, body.klob-psychedelic) .view-header {
+  background: transparent;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) .view-header-title-container:not(.mod-at-end)::after {
+  background: none;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(.modal, .prompt, .menu, .notice, .suggestion-container, .popover) {
+  background-color: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(8px);
+}
+
+:is(html.psychedelic, body.klob-psychedelic) [data-konami-surface] {
+  background: linear-gradient(115deg, #492343, #205046, #273a62, #492343);
+  color: #eeeeea;
+  background-size: 240% 240%;
+  animation: klob-rainbow-surface 24s ease-in-out infinite;
+}
+
+:is(html.psychedelic, body.klob-psychedelic) :is(
+  [data-konami-ink],
+  .klob-konami-slashes,
+  .view-header-breadcrumb-separator::before,
+  .status-bar > .status-bar-item:not(:empty) + .status-bar-item:not(:empty):not(.klob-konami-status-item)::before
+) {
+  display: inline-block;
+  transform-origin: center;
+  animation: klob-rainbow-ink 24s linear infinite, klob-rainbow-warp 12s ease-in-out infinite;
+}
+
+@keyframes klob-rainbow-flow {
+  0% {
+    background-position: 0% 0%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 100%;
+    filter: hue-rotate(180deg);
+  }
+  100% {
+    background-position: 0% 0%;
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes klob-rainbow-surface {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes klob-rainbow-ink {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes klob-rainbow-warp {
+  0%, 100% {
+    transform: scale(1.006) skew(0.18deg, -0.12deg);
+  }
+  50% {
+    transform: scale(1.012) skew(-0.18deg, 0.12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(html.psychedelic, body.klob-psychedelic)::before,
+  html.psychedelic body::before,
+  body.klob-psychedelic::before,
+  :is(html.psychedelic, body.klob-psychedelic) [data-konami-surface],
+  :is(html.psychedelic, body.klob-psychedelic) :is(
+    [data-konami-ink],
+    .klob-konami-slashes,
+    .view-header-breadcrumb-separator::before,
+    .status-bar > .status-bar-item:not(:empty) + .status-bar-item:not(:empty):not(.klob-konami-status-item)::before
+  ) {
+    animation: none;
+  }
+
+  html.psychedelic body::before,
+  body.klob-psychedelic::before,
+  :is(html.psychedelic, body.klob-psychedelic) [data-konami-surface] {
+    background-size: 100% 100%;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "klob-konami",
+  "name": "klob konami",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Konami code rainbow easter egg companion for klob standard theme.",
+  "author": "xklob",
+  "authorUrl": "https://design.klob.io",
+  "isDesktopOnly": false
+}
