@@ -1032,8 +1032,7 @@ a.tag:hover {
    Supports both JS sequence (`html.psychedelic`) and Style Settings (`body.klob-psychedelic`)
    ============================================================================ */
 
-html.psychedelic,
-html:has(> body.klob-psychedelic) {
+html.psychedelic {
   color-scheme: light;
   background: #f2d6de;
 }

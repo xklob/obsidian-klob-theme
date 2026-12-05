@@ -33,6 +33,7 @@ function verifyTheme() {
   const css = fs.readFileSync(themeCssPath, "utf8");
   assert.ok(css.length > 5000, "theme.css should not be empty");
   assert.ok(!css.includes("/* @klob-font-face */"), "font-face placeholder must be replaced");
+  assert.ok(!css.includes(":has("), "theme.css must not use :has() selectors");
   assert.match(
     css,
     /@font-face\s*\{[^}]*font-family:\s*"Space Grotesk"[^}]*url\("data:font\/woff2;base64,[A-Za-z0-9+/=]+"\)[^}]*font-weight:\s*300 700[^}]*font-display:\s*swap/s,
